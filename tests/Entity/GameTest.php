@@ -3,6 +3,7 @@
 namespace App\Tests\Entity;
 
 use App\Entity\Game;
+use App\Enum\GameStatus;
 use App\Exception\Domain\HomeAndAwayRegistrationTheSameException;
 use App\Exception\Domain\TeamsRegisteredDifferentChampionshipException;
 use App\Tests\Mother\ChampionshipMother;
@@ -43,5 +44,6 @@ class GameTest extends TestCase
 
         $this->assertSame($homeRegistration, $game->getHomeRegistration());
         $this->assertSame($championship, $game->getAwayRegistration()->getChampionship());
+        $this->assertSame(GameStatus::SCHEDULED, $game->getGameStatus());
     }
 }

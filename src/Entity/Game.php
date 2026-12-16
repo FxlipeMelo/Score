@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\GameStatus;
 use App\Exception\Domain\HomeAndAwayRegistrationTheSameException;
 use App\Exception\Domain\TeamsRegisteredDifferentChampionshipException;
 use App\Repository\GameRepository;
@@ -24,6 +25,9 @@ class Game
     #[ORM\Column]
     private \DateTimeImmutable $dateGame;
 
+    #[ORM\Column(enumType: GameStatus::class)]
+    private GameStatus $gameStatus;
+
     public function __construct(\DateTimeImmutable $dateGame, Registration $homeRegistration, Registration $awayRegistration)
     {
         $this->assertHomeAndAwayRegistrationShouldBeDifferent($homeRegistration, $awayRegistration);
@@ -31,6 +35,7 @@ class Game
         $this->dateGame = $dateGame;
         $this->homeRegistration = $homeRegistration;
         $this->awayRegistration = $awayRegistration;
+        $this->gameStatus = GameStatus::SCHEDULED;
     }
 
     /**
@@ -63,6 +68,11 @@ class Game
     public function getDateGame(): \DateTimeImmutable
     {
         return $this->dateGame;
+    }
+
+    public function getGameStatus(): GameStatus
+    {
+        return $this->gameStatus;
     }
 
     private function assertAwayRegistrationSameChampionshipThatHomeRegistration(Registration $homeRegistration, Registration $awayRegistration): void
